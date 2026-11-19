@@ -291,7 +291,7 @@
 (setq column-number-mode t)
 (setq mode-line-position-column-line-format '("%l:%C"))
 
-(set-face-attribute 'default nil :height 170)
+(set-face-attribute 'default nil  :height 193  :family "Atkinson Hyperlegible Next")
 
 (use-package doom-themes
   :ensure t
@@ -302,6 +302,9 @@
   :init (doom-modeline-mode 1))
 
 (global-visual-line-mode 1)
+
+(use-package olivetti
+  :config (add-hook 'org-mode-hook 'olivetti-mode))
 
 (defface my/button-face
   '((t (:inherit icon-button :box (:line-width -1 :style released-button))))
@@ -348,7 +351,7 @@
 
 (use-package org-appear
   :after org
-  :custom (add-hook 'org-mode-hook 'org-appear-mode))
+  :config (add-hook 'org-mode-hook 'org-appear-mode))
 
 (global-set-key (kbd "C-c a") 'org-agenda)
 

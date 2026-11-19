@@ -365,9 +365,9 @@ Displays line number and column number in the modeline
 (setq column-number-mode t)
 (setq mode-line-position-column-line-format '("%l:%C"))
 #+end_src
-- Font size
+- Font
  #+begin_src elisp
-(set-face-attribute 'default nil :height 170) 
+   (set-face-attribute 'default nil  :height 193  :family "Atkinson Hyperlegible Next")
 #+end_src
 - Theming
   I'm very partial to doom-themes. Past favourites have been: doom-rouge
@@ -385,6 +385,11 @@ Displays line number and column number in the modeline
   This wraps text neatly. 
 #+begin_src elisp
 (global-visual-line-mode 1)
+#+end_src
+*** Olivetti-mode 
+#+begin_src elisp
+  (use-package olivetti
+    :config (add-hook 'org-mode-hook 'olivetti-mode))
 #+end_src
 *** Face for highlighting keybindings
 #+begin_src elisp
@@ -473,7 +478,7 @@ org-appear mode shows the emphasis markers only when the mark is at the word wit
 #+begin_src elisp
 (use-package org-appear
   :after org
-  :custom (add-hook 'org-mode-hook 'org-appear-mode))
+  :config (add-hook 'org-mode-hook 'org-appear-mode))
 #+end_src
 *** Org Agenda
 keybinding for accessing org-agenda
