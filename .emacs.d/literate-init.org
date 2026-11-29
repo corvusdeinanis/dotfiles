@@ -3,7 +3,6 @@
 #+PROPERTY: header-args:emacs-lisp :no-byte-compile t
 #+PROPERTY: header-args:emacs-lisp :lexical-binding t
 #+PROPERTY: header-args :tangle post-init.el
-
 This is my literate emacs file. When tangled, it gives ~post-init.el~ and should be used with James Cherti's [[https://github.com/jamescherti/minimal-emacs.d][minimal-emacs.d]].
 * Config
 ** Lexical Binding
@@ -90,7 +89,7 @@ A cleanup depth of -90 ensures that `recentf-cleanup' runs before `recentf-save-
   (setq savehist-autosave-interval 600))
 #+end_src
 ** Save-place-mode
-save-place-mode enables Emacs to remember the last location within a file upon reopening. This feature is particularly beneficial for resuming work at the precise point where you previously left off.
+~save-place-mode~ enables Emacs to remember the last location within a file upon reopening. This feature is particularly beneficial for resuming work at the precise point where you previously left off.
 #+begin_src elisp
   (use-package saveplace
   :ensure nil
@@ -365,11 +364,7 @@ Displays line number and column number in the modeline
 (setq column-number-mode t)
 (setq mode-line-position-column-line-format '("%l:%C"))
 #+end_src
-- Font
- #+begin_src elisp
-   (set-face-attribute 'default nil  :height 193  :family "Atkinson Hyperlegible Next")
-#+end_src
-- Theming
+*** Theming
   I'm very partial to doom-themes. Past favourites have been: doom-rouge
  #+begin_src elisp
 (use-package doom-themes
@@ -377,13 +372,14 @@ Displays line number and column number in the modeline
   :config
   (load-theme 'doom-laserwave  t))
 #+end_src
+Doom-modeline
 #+begin_src elisp
 (use-package doom-modeline
   :init (doom-modeline-mode 1))
 #+end_src
-- Enable visual-line-mode
-  This wraps text neatly. 
-#+begin_src elisp
+- visual-line-mode
+  Enabling this wraps text neatly. 
+       #+begin_src elisp
 (global-visual-line-mode 1)
 #+end_src
 *** Olivetti-mode 
@@ -391,46 +387,74 @@ Displays line number and column number in the modeline
   (use-package olivetti
     :config (add-hook 'org-mode-hook 'olivetti-mode))
 #+end_src
+*** Font
+Set default font size
+#+begin_src elisp
+(set-face-attribute 'default nil :height 160)
+#+end_src
+set font for variable pitch to use with org mode
+ #+begin_src elisp
+ (set-face-attribute 'variable-pitch nil :family "Atkinson Hyperlegible Next" :height 200)
+ #+end_src
+ set up variable pitch and exceptions for variable pitch, 
+ #+begin_src elisp
+   (defun set-buffer-variable-pitch ()
+     (interactive)
+     (variable-pitch-mode t)
+     (set-face-attribute 'org-table nil :inherit 'fixed-pitch :height 0.85)
+     (set-face-attribute 'org-link nil :inherit 'fixed-pitch :height  0.85)
+     (set-face-attribute 'org-code nil :inherit 'fixed-pitch :height  0.85)
+     (set-face-attribute 'org-block nil :inherit 'fixed-pitch :height  0.85)
+     (set-face-attribute 'org-date nil :inherit 'fixed-pitch :height  0.85)
+     (set-face-attribute 'org-drawer nil :inherit 'fixed-pitch :height  0.85)
+     (set-face-attribute 'org-meta-line nil :inherit 'fixed-pitch :height  0.85)
+     (set-face-attribute 'org-special-keyword nil :inherit 'fixed-pitch :height  0.85))
+ #+end_src
+add the hook to org-mode so it runs every time an org-mode buffer is opened
+#+begin_src elisp
+(add-hook 'org-mode-hook 'set-buffer-variable-pitch)
+#+end_src
+<e
 *** Face for highlighting keybindings
-#+begin_src elisp
-(defface my/button-face
-  '((t (:inherit icon-button :box (:line-width -1 :style released-button))))
-  "Face that looks like a raised button.")
+ #+begin_src elisp
+ (defface my/button-face
+   '((t (:inherit icon-button :box (:line-width -1 :style released-button))))
+   "Face that looks like a raised button.")
 
-(defun my/org-fontify-hidden-buttons ()
-  "Fontify [~ ... ~] blocks and hide outer markers."
-  (font-lock-add-keywords
-   nil
-   '(("\\(\\[~\\)\\(.*?\\)\\(~\\]\\)"
-      (1 '(face default invisible t))
-      (2 'my/button-face)
-      (3 '(face default invisible t))))))
-(add-hook 'org-mode-hook #'my/org-fontify-hidden-buttons)
-#+end_src
+ (defun my/org-fontify-hidden-buttons ()
+   "Fontify [~ ... ~] blocks and hide outer markers."
+   (font-lock-add-keywords
+    nil
+    '(("\\(\\[~\\)\\(.*?\\)\\(~\\]\\)"
+       (1 '(face default invisible t))
+       (2 'my/button-face)
+       (3 '(face default invisible t))))))
+ (add-hook 'org-mode-hook #'my/org-fontify-hidden-buttons)
+ #+end_src
 ** Basic Stuff
-can maintain the "rhythm" so to speak
-#+begin_src elisp
-(repeat-mode 1)
-#+end_src
-can just type 'y' or 'n' instead of a whole word
-#+begin_src elisp
-(fset 'yes-or-no-p 'y-or-n-p)
-#+end_src
+ can maintain the "rhythm" so to speak
+ #+begin_src elisp
+ (repeat-mode 1)
+ #+end_src
+ can just type 'y' or 'n' instead of a whole word
+ #+begin_src elisp
+ (fset 'yes-or-no-p 'y-or-n-p)
+ #+end_src
 ** Calendar
-Change colour of diary entry marker in calendar to light coral (#f08080)
-#+begin_src elisp
-  (use-package calendar
-  :config
-  (set-face-attribute 'diary nil :foreground "light coral"))
-#+end_src
-automatically mark diary entries in calendar
-#+begin_src elisp
-(setopt calendar-mark-diary-entries-flag t)
-#+end_src
-remove holidays from diary entries
-#+begin_src elisp
-(setopt diary-show-holidays-flag nil)
-#+end_src
+ Change colour of diary entry marker in calendar to light coral (#f08080)
+ #+begin_src elisp
+   (use-package calendar
+   :config
+   (set-face-attribute 'diary nil :foreground "light coral"))
+ #+end_src
+ automatically mark diary entries in calendar
+ #+begin_src elisp
+ (setopt calendar-mark-diary-entries-flag t)
+ #+end_src
+ remove holidays from diary entries
+ #+begin_src elisp
+ (setopt diary-show-holidays-flag nil)
+ #+end_src
 *** Nano Agenda
 For some reason, nano-agenda throws an error  ~"min: Symbol’s value as variable is void: nano-agenda-busy-foregrounds"~. 
 #+begin_src elisp

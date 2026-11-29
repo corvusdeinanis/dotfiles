@@ -291,8 +291,6 @@
 (setq column-number-mode t)
 (setq mode-line-position-column-line-format '("%l:%C"))
 
-(set-face-attribute 'default nil  :height 193  :family "Atkinson Hyperlegible Next")
-
 (use-package doom-themes
   :ensure t
   :config
@@ -305,6 +303,24 @@
 
 (use-package olivetti
   :config (add-hook 'org-mode-hook 'olivetti-mode))
+
+(set-face-attribute 'default nil :height 160)
+
+(set-face-attribute 'variable-pitch nil :family "Atkinson Hyperlegible Next" :height 200)
+
+(defun set-buffer-variable-pitch ()
+  (interactive)
+  (variable-pitch-mode t)
+  (set-face-attribute 'org-table nil :inherit 'fixed-pitch :height 0.85)
+  (set-face-attribute 'org-link nil :inherit 'fixed-pitch :height  0.85)
+  (set-face-attribute 'org-code nil :inherit 'fixed-pitch :height  0.85)
+  (set-face-attribute 'org-block nil :inherit 'fixed-pitch :height  0.85)
+  (set-face-attribute 'org-date nil :inherit 'fixed-pitch :height  0.85)
+  (set-face-attribute 'org-drawer nil :inherit 'fixed-pitch :height  0.85)
+  (set-face-attribute 'org-meta-line nil :inherit 'fixed-pitch :height  0.85)
+  (set-face-attribute 'org-special-keyword nil :inherit 'fixed-pitch :height  0.85))
+
+(add-hook 'org-mode-hook 'set-buffer-variable-pitch)
 
 (defface my/button-face
   '((t (:inherit icon-button :box (:line-width -1 :style released-button))))
