@@ -299,6 +299,17 @@
 (use-package doom-modeline
   :init (doom-modeline-mode 1))
 
+(custom-theme-set-faces
+ 'user
+ '(mode-line ((t (:background "#8B2252" :foreground "#FFFFFF"))))
+ '(mode-line-inactive ((t (:background "#231D29" :foreground "#ED60BA"))))
+ '(mode-line-emphasis ((t (:foreground "#FFFFFF"))))
+ '(solaire-mode-line-face ((t (:background "#8B2252" :foreground "#FFFFFF"))))
+ '(org-level-1 ((t (:inherit outline-1 :foreground "#40B4C4"))))
+ '(org-level-2 ((t (:inherit outline-2 :foreground "#EB64B9"))))
+ '(org-level-3 ((t (:inherit outline-3 :foreground "#B381C5"))))
+ '(org-level-4 ((t (:inherit outline-4 :foreground "#74DFC4")))))
+
 (global-visual-line-mode 1)
 
 (use-package olivetti
@@ -339,6 +350,9 @@
 (repeat-mode 1)
 
 (fset 'yes-or-no-p 'y-or-n-p)
+
+(use-package which-key)
+(setopt which-key-mode t)
 
 (use-package calendar
 :config
