@@ -38,6 +38,7 @@ export NVM_DIR="$HOME/.nvm"
 
 eval "$(mcfly init bash)" #McFly, the shell history thingy
 eval "$(zoxide init bash)"
+eval "$(starship init bash)"
 
 export EDITOR="emacsclient -t"
 export VISUAL="emacsclient -c -a 'emacs'"
