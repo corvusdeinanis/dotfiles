@@ -543,6 +543,29 @@
 
 (use-package org-roam-timeline)
 
+(defun my/roam-find-by-tag ()
+  "Pick a tag, then browse only the nodes that have it."
+  (interactive)
+  (let* ((tags (mapcar #'car (org-roam-db-query [:select :distinct tag :from tags])))
+         (tag (completing-read "Tag: " tags)))
+    (org-roam-node-find
+     nil nil
+     (lambda (node) (member tag (org-roam-node-tags node))))))
+
+(global-set-key (kbd "C-c n t") #'my/roam-find-by-tag)
+
+(defun org-dblock-write:roam-tag-index (params)
+  "Insert links to all roam nodes with tag :tag."
+  (let ((rows (org-roam-db-query
+               [:select [nodes:id nodes:title]
+                :from tags
+                :left-join nodes :on (= tags:node-id nodes:id)
+                :where (= tags:tag $s1)
+                :order-by (asc nodes:title)]
+               (plist-get params :tag))))
+    (dolist (r rows)
+      (insert (format "- [[id:%s][%s]]\n" (car r) (cadr r))))))
+
 (use-package org-journal
   :ensure t
   :custom
